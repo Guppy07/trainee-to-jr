@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía Dev Jr · Fullstack en Azure</title>
+<meta name="description" content="Roadmap interactivo para pasar de trainee a Dev Jr fullstack: Angular/Next, .NET, SQL, GitHub, Azure e IA con Microsoft Foundry.">
+<script>
+  (function () {
+    var t = localStorage.getItem('guiaDevJr.theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir índice">☰</button>
+  <a class="brand" href="#inicio"><span class="brand-mark">&lt;/&gt;</span> Guía Dev Jr</a>
+  <div class="global-progress" title="Progreso total">
+    <div class="bar"><div class="fill" id="globalFill"></div></div>
+    <span id="globalPct">0%</span>
+  </div>
+  <div class="actions">
+    <a class="btn ghost" href="guia-dev-jr.pdf" download>PDF</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema">◐</button>
+    <div class="menu">
+      <button class="icon-btn" id="moreBtn" aria-label="Más opciones">⋯</button>
+      <div class="menu-pop" id="morePop" hidden>
+        <button id="exportBtn">Exportar mi progreso</button>
+        <label class="as-btn">Importar progreso<input type="file" id="importInput" accept="application/json" hidden></label>
+        <button id="expandBtn">Expandir todas las fases</button>
+        <button id="resetBtn" class="danger">Borrar mi progreso</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <nav>
+    <p class="nav-title">Empezá acá</p>
+    <a href="#inicio">Bienvenida</a>
+    <a href="#mapa">El mapa del stack</a>
+    <a href="#ia">Programar con IA sin ser vibecoder <b class="prog" data-prog="ia"></b></a>
+    <p class="nav-title">Roadmap</p>
+    <a href="#f0" class="phase-link" style="--c:var(--f0)"><i>F0</i> Entorno <b class="prog" data-prog="f0"></b></a>
+    <a href="#f1" class="phase-link" style="--c:var(--f1)"><i>F1</i> Web y JavaScript <b class="prog" data-prog="f1"></b></a>
+    <a href="#f2" class="phase-link" style="--c:var(--f2)"><i>F2</i> Git y GitHub <b class="prog" data-prog="f2"></b></a>
+    <a href="#f3" class="phase-link" style="--c:var(--f3)"><i>F3</i> TypeScript <b class="prog" data-prog="f3"></b></a>
+    <a href="#f4" class="phase-link" style="--c:var(--f4)"><i>F4</i> SQL <b class="prog" data-prog="f4"></b></a>
+    <a href="#f5" class="phase-link" style="--c:var(--f5)"><i>F5</i> C# y .NET <b class="prog" data-prog="f5"></b></a>
+    <a href="#f6" class="phase-link" style="--c:var(--f6)"><i>F6</i> Angular / Next <b class="prog" data-prog="f6"></b></a>
+    <a href="#f7" class="phase-link" style="--c:var(--f7)"><i>F7</i> Azure <b class="prog" data-prog="f7"></b></a>
+    <a href="#f8" class="phase-link" style="--c:var(--f8)"><i>F8</i> IA con Foundry <b class="prog" data-prog="f8"></b></a>
+    <p class="nav-title">Para cerrar</p>
+    <a href="#checklist">Checklist mínima <b class="prog" data-prog="checklist"></b></a>
+    <a href="#proyecto">Proyecto integrador <b class="prog" data-prog="proyecto"></b></a>
+    <a href="#recomendaciones">Recomendaciones</a>
+    <a href="#glosario">Glosario</a>
+  </nav>
+  <p class="sidebar-foot">Tu progreso y tus notas se guardan solo en este navegador. Usá <b>⋯ → Exportar</b> para tener una copia.</p>
+</aside>
+
+<main id="main">
+
+<!-- ================= BIENVENIDA ================= -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <p class="eyebrow">Guía de ingreso · Trainee → Dev Jr</p>
+    <h1>Roadmap Fullstack<br><span>en el ecosistema Azure</span></h1>
+    <p class="lead">Lo mínimo indispensable para llegar a la primera entrevista y al primer día sin perderte:
+      qué estudiar, en qué orden, dónde aprenderlo y cómo demostrar que lo sabés.</p>
+    <div class="stack-pills">
+      <span>HTML · CSS · JS</span><span>TypeScript</span><span>Angular</span><span>Next.js</span>
+      <span>C# / .NET</span><span>SQL Server</span><span>Git · GitHub</span><span>Azure</span><span>Microsoft Foundry</span><span>Claude</span>
+    </div>
+    <div class="hero-stats">
+      <div><b>9</b><span>fases</span></div>
+      <div><b>12–14</b><span>semanas</span></div>
+      <div><b>36</b><span>videos</span></div>
+      <div><b id="heroPct">0%</b><span>tu progreso</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Cómo usar esta guía</h2>
+  <div class="howto">
+    <div class="howto-card"><b>☑ Marcá lo que vas logrando</b><p>Cada objetivo, video y pregunta se puede tildar. El progreso se ve arriba y en el índice.</p></div>
+    <div class="howto-card"><b>✎ Tomá notas</b><p>Cada fase tiene un espacio para tus notas: dudas, links, errores que resolviste.</p></div>
+    <div class="howto-card"><b>? Autoevaluate</b><p>Escribí tu respuesta, después mirá la correcta y marcá si la sabías o si tenés que repasarla.</p></div>
+    <div class="howto-card"><b>⤓ Guardá tu progreso</b><p>Se guarda en este navegador. Exportalo cada tanto para no perderlo si cambiás de compu.</p></div>
+  </div>
+  <div class="callout green">
+    <b>La meta, en una frase</b>
+    Poder construir una app chica con <b>Angular (o Next.js) + API en .NET + base SQL</b>, versionada en <b>GitHub</b>,
+    publicada en <b>Azure</b>, que use un modelo de IA desde <b>Microsoft Foundry</b>… y <b>entender qué hace cada línea</b>,
+    aunque te haya ayudado Claude a escribirla.
+  </div>
+  <ul class="plain">
+    <li><b>No hace falta saber todo.</b> El objetivo es tener nociones básicas sólidas de cada pieza y haber hecho un proyecto chico de punta a punta.</li>
+    <li><b>Seguí el orden.</b> Cada fase tiene un “listo cuando…” para saber si podés avanzar.</li>
+    <li><b>Programá todos los días, aunque sea poco.</b> 1–2 horas diarias rinden más que un atracón el fin de semana.</li>
+    <li><b>Todo lo que hagas, subilo a GitHub.</b> Es tu portfolio.</li>
+  </ul>
+</section>
+
+<!-- ================= ÍNDICE (solo impresión) ================= -->
+<section class="block print-only">
+  <h2>Índice</h2>
+  <ol class="print-toc">
+    <li><a href="#mapa">El mapa: cómo encaja todo</a></li>
+    <li><a href="#ia">Programar con IA sin ser vibecoder</a></li>
+    <li><a href="#roadmap">Roadmap por fases</a> — <a href="#f0">F0</a> · <a href="#f1">F1</a> · <a href="#f2">F2</a> · <a href="#f3">F3</a> · <a href="#f4">F4</a> · <a href="#f5">F5</a> · <a href="#f6">F6</a> · <a href="#f7">F7</a> · <a href="#f8">F8</a></li>
+    <li><a href="#checklist">Checklist mínima antes de entrar</a></li>
+    <li><a href="#proyecto">Proyecto integrador</a></li>
+    <li><a href="#recomendaciones">Recomendaciones para el día a día</a></li>
+    <li><a href="#glosario">Glosario rápido</a></li>
+    <li><a href="#respuestas">Respuestas de las autoevaluaciones</a></li>
+  </ol>
+</section>
+
+<!-- ================= MAPA ================= -->
+<section class="block" id="mapa">
+  <h2>El mapa: cómo encaja todo</h2>
+  <p>Antes de estudiar piezas sueltas, conviene ver el dibujo completo. Una aplicación típica de la empresa se ve así:</p>
+
+  <div class="arch">
+    <div class="arch-node" style="--c:var(--f6)"><b>Frontend</b><span>Angular o Next.js, en TypeScript. Lo que ve el usuario.</span></div>
+    <div class="arch-arrow">HTTP + JSON →</div>
+    <div class="arch-node" style="--c:var(--f5)"><b>API</b><span>ASP.NET Core en C#. Reglas de negocio y validación.</span></div>
+    <div class="arch-arrow">EF Core →</div>
+    <div class="arch-node" style="--c:var(--f4)"><b>Base de datos</b><span>SQL Server / Azure SQL. Tablas relacionadas.</span></div>
+  </div>
+  <div class="arch-side">
+    <div class="arch-node small" style="--c:var(--f8)"><b>IA</b><span>Microsoft Foundry: modelos, agentes, RAG. La API los llama.</span></div>
+    <div class="arch-node small" style="--c:var(--f7)"><b>Nube</b><span>Azure: App Service, Static Web Apps, Key Vault, Entra ID.</span></div>
+    <div class="arch-node small" style="--c:var(--f2)"><b>Código y equipo</b><span>Git + GitHub: ramas, PRs, code review, Actions.</span></div>
+  </div>
+
+  <h3>El viaje de un click</h3>
+  <p>El usuario aprieta “Guardar” en la pantalla de Angular → el frontend hace un <code>POST /api/clientes</code> con un JSON →
+     ASP.NET Core lo recibe en un controller, valida los datos y usa EF Core para hacer un <code>INSERT</code> en Azure SQL →
+     la API responde <code>201 Created</code> → Angular muestra “Guardado”. Si la pantalla tiene un asistente con IA, la API además
+     llama a un modelo desplegado en Foundry y devuelve la respuesta. Todo eso vive en Azure y llegó ahí por un pipeline de GitHub.</p>
+  <div class="callout">
+    <b>Si entendés ese párrafo de punta a punta, ya tenés el 50% del modelo mental.</b>
+    El resto de la guía es aprender cada flecha de ese recorrido.
+  </div>
+
+  <h3>Línea de tiempo sugerida</h3>
+  <div class="timeline">
+    <a href="#f0" style="--c:var(--f0)"><b>F0</b><span>Sem 1</span>Entorno</a>
+    <a href="#f1" style="--c:var(--f1)"><b>F1</b><span>Sem 1–3</span>Web + JS</a>
+    <a href="#f2" style="--c:var(--f2)"><b>F2</b><span>Sem 2–3</span>Git</a>
+    <a href="#f3" style="--c:var(--f3)"><b>F3</b><span>Sem 4</span>TypeScript</a>
+    <a href="#f4" style="--c:var(--f4)"><b>F4</b><span>Sem 4–6</span>SQL</a>
+    <a href="#f5" style="--c:var(--f5)"><b>F5</b><span>Sem 5–8</span>C# / .NET</a>
+    <a href="#f6" style="--c:var(--f6)"><b>F6</b><span>Sem 8–10</span>Angular</a>
+    <a href="#f7" style="--c:var(--f7)"><b>F7</b><span>Sem 10–11</span>Azure</a>
+    <a href="#f8" style="--c:var(--f8)"><b>F8</b><span>Sem 11–12</span>IA</a>
+  </div>
+  <p class="muted small">Algunas fases se superponen a propósito. Al final: <a href="#proyecto">proyecto integrador</a>, 2 semanas.
+    Mapas visuales para tener a mano: <a href="https://roadmap.sh/full-stack">roadmap.sh Full Stack</a> · <a href="https://roadmap.sh/aspnet-core">ASP.NET Core</a> · <a href="https://roadmap.sh/angular">Angular</a> · <a href="https://roadmap.sh/sql">SQL</a> · <a href="https://roadmap.sh/git-github">Git y GitHub</a> (muestran todo lo que existe; para entrar alcanza con esta guía).</p>
+</section>
+
+<!-- ================= IA SIN VIBECODING ================= -->
+<section class="block" id="ia" data-scope="ia">
+  <h2>Programar con IA sin ser vibecoder</h2>
+  <p>En la empresa vas a usar <b>Claude</b> (y probablemente GitHub Copilot) todos los días. Está perfecto: es una herramienta enorme.
+     Pero hay una diferencia grande entre <b>un dev que usa IA</b> y <b>un vibecoder</b>.</p>
+
+  <div class="versus">
+    <div class="vs bad">
+      <b>Vibecoder</b>
+      <ul>
+        <li>Pide “haceme X” y pega lo que sale.</li>
+        <li>Si falla, pega el error y repite hasta que “ande”.</li>
+        <li>No sabe por qué funciona ni qué rompe.</li>
+        <li>En el code review no puede explicar su propio PR.</li>
+      </ul>
+    </div>
+    <div class="vs good">
+      <b>Dev que usa IA</b>
+      <ul>
+        <li>Sabe qué quiere construir y cómo debería verse la solución.</li>
+        <li>Usa la IA para ir más rápido en lo que ya entiende y para aprender lo que no.</li>
+        <li>Lee, prueba y cuestiona cada cambio antes de aceptarlo.</li>
+        <li>Responde por cada línea que sube: es <b>su</b> código.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout amber">
+    <b>Por qué importa tanto en tu caso</b>
+    La IA te hace parecer productivo desde el día uno, pero en la entrevista, en el code review y cuando algo se rompe en producción
+    <b>no hay IA que conteste por vos</b>. Lo que te va a hacer crecer de Jr a Semi Sr es entender, no generar.
+  </div>
+
+  <h3>El semáforo: cuánta IA usar en cada etapa</h3>
+  <div class="semaforo">
+    <div class="sem red"><b>🔴 F0 a F3 · IA solo como tutor</b>
+      <p>Escribí todo el código a mano. Usá Claude para que te <b>explique</b> conceptos y errores, nunca para que te dé la solución.
+         Desactivá el autocompletado con IA en el editor: los dedos también aprenden.</p></div>
+    <div class="sem amber"><b>🟡 F4 a F6 · IA como compañero</b>
+      <p>Primero lo intentás vos (30–60 min). Después le pedís <b>pistas o revisión</b>. Podés pedirle código para cosas que
+         <b>ya sabés hacer</b> y compararlo con el tuyo.</p></div>
+    <div class="sem green"><b>🟢 F7, F8 y proyecto · IA como herramienta</b>
+      <p>Ya podés usar Claude Code para tareas reales, con una sola regla innegociable:
+         <b>si no lo podés explicar, no se commitea</b>.</p></div>
+  </div>
+
+  <h3>Las 6 reglas de oro</h3>
+  <ol class="rules">
+    <li><b>Entendé antes de aceptar.</b> Si una línea no la entendés, preguntá qué hace hasta entenderla.</li>
+    <li><b>Leé el diff completo.</b> La IA a veces toca archivos o cosas que no le pediste.</li>
+    <li><b>Probalo de verdad.</b> Correlo, probá casos raros (vacío, null, error) y corré los tests.</li>
+    <li><b>Desconfiá de lo que suena muy seguro.</b> Puede inventar métodos, opciones o versiones que no existen: chequeá la documentación oficial.</li>
+    <li><b>Nada de secretos ni datos de la empresa</b> en herramientas no aprobadas. Preguntá cuál es la política interna.</li>
+    <li><b>Pedí explicaciones, no solo código.</b> El objetivo es que la próxima vez lo hagas sin ayuda.</li>
+  </ol>
+
+  <h3>Prompts para aprender (copialos)</h3>
+  <div class="prompts">
+    <div class="prompt"><span>Cuando tenés un error</span><p>Estoy aprendiendo. Te paso un error y mi código. No me des el código corregido: explicame qué significa el error y dame una pista para que lo resuelva yo.</p></div>
+    <div class="prompt"><span>Para revisar tu código</span><p>Revisá este código como lo haría un dev senior en un code review. Marcá los problemas ordenados por gravedad y explicá por qué, pero no lo reescribas.</p></div>
+    <div class="prompt"><span>Para entender código ajeno</span><p>Explicame línea por línea qué hace este código, como si fuera alguien que recién empieza con C#. Después haceme 3 preguntas para ver si lo entendí.</p></div>
+    <div class="prompt"><span>Para que te tome examen</span><p>Haceme 5 preguntas, de menor a mayor dificultad, para comprobar si entiendo [tema]. Esperá mi respuesta a cada una antes de pasar a la siguiente y corregime.</p></div>
+    <div class="prompt"><span>Para comparar caminos</span><p>Tengo que resolver [problema]. Proponé 2 o 3 enfoques posibles con sus ventajas y desventajas, sin escribir el código todavía.</p></div>
+  </div>
+
+  <h3>Checklist antes de commitear código generado con IA</h3>
+  <ul class="check">
+    <li>Entiendo qué hace cada línea y por qué está ahí.</li>
+    <li>Lo corrí y lo probé, incluyendo casos borde (vacío, null, error de red).</li>
+    <li>Los tests pasan (y si el cambio lo amerita, agregué alguno).</li>
+    <li>No agrega dependencias, archivos ni cambios que no pedí.</li>
+    <li>Respeta las convenciones del repo (nombres, carpetas, estilo).</li>
+    <li>No hay secretos, cadenas de conexión ni datos reales en el código.</li>
+    <li>Puedo explicar en el PR por qué elegí esta solución.</li>
+  </ul>
+
+  <h3>Claude Code en el día a día</h3>
+  <p><b>Claude Code</b> es un agente que trabaja en tu terminal o editor: lee el proyecto, propone cambios, corre comandos y tests.
+     Lo básico que conviene saber cuando llegues:</p>
+  <ul class="plain">
+    <li><b>CLAUDE.md:</b> un archivo en el repo con las reglas del proyecto (cómo correr tests, convenciones). Leelo: también es documentación para vos.</li>
+    <li><b>Pedí un plan antes del código</b> en tareas grandes, y discutilo: ahí es donde más aprendés.</li>
+    <li><b>Revisá cada cambio</b> antes de aceptarlo y <b>cada comando</b> antes de permitirlo. No apruebes en automático.</li>
+    <li><b>Commits chicos:</b> así podés volver atrás si algo sale mal.</li>
+  </ul>
+  <div class="resources">
+    <a href="https://code.claude.com/docs/es/overview">Claude Code — Documentación <em>ES</em></a>
+    <a href="https://code.claude.com/docs/es/best-practices">Claude Code — Buenas prácticas <em>ES</em></a>
+    <a href="https://code.claude.com/docs/es/memory">CLAUDE.md y memoria del proyecto <em>ES</em></a>
+    <a href="https://platform.claude.com/docs/es/build-with-claude/prompt-engineering/overview">Guía de prompt engineering <em>ES</em></a>
+    <a href="https://anthropic.skilljar.com/">Anthropic Academy (cursos gratis)</a>
+    <a href="https://docs.github.com/es/copilot">GitHub Copilot — Docs <em>ES</em></a>
+  </div>
+
+  <h3>Ejercicios anti-vibecoding</h3>
+  <ul class="check">
+    <li>Hice una semana entera de ejercicios sin ninguna IA, solo documentación.</li>
+    <li>Le pedí a Claude un ejercicio resuelto, lo leí, lo cerré y lo reescribí de memoria.</li>
+    <li>Le pedí a Claude que me tome examen de un tema y aprobé sin mirar.</li>
+    <li>Encontré al menos un error o algo inventado en una respuesta de IA y lo verifiqué en la doc oficial.</li>
+  </ul>
+  <div class="notes" data-note="ia"></div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="block" id="roadmap">
+  <h2>Roadmap por fases</h2>
+  <p>Cada fase tiene objetivos, recursos, videos, un consejo sobre cómo usar IA, notas y una autoevaluación. Tocá el encabezado para abrirla o cerrarla.</p>
+  <div class="callout red-soft">
+    <b>Sobre los videos</b>
+    Son de canales reconocidos de la comunidad en español (MoureDev, midudev, HolaMundo, EDteam, hdeleon.net, Fernando Herrera, Joan Amengual, entre otros).
+    No hace falta verlos todos: elegí uno por tema, miralo <b>con el editor abierto, programando a la par</b>, y después volvé a la documentación oficial.
+    Si un video muestra una versión vieja y algo no coincide, gana la documentación oficial.
+  </div>
+</section>
+
+<!-- F0 -->
+<article class="phase" id="f0" data-scope="f0" style="--c:var(--f0)">
+  <header class="phase-head">
+    <span class="num">F0</span>
+    <div class="phase-title"><h3>Preparar el entorno</h3><span class="when">Semana 1 · 2–3 días</span></div>
+    <span class="ia-badge red" title="Cuánta IA usar en esta fase">IA: solo tutor</span>
+    <span class="phase-pct" data-prog="f0"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos</h4>
+        <ul class="check">
+          <li>Instalar VS Code, Git, Node.js LTS, .NET SDK (LTS) y SQL Server Developer (o usar Docker)</li>
+          <li>Crear cuenta de GitHub con nombre profesional y foto</li>
+          <li>Moverte por la terminal: <code>cd</code>, <code>ls/dir</code>, <code>mkdir</code>, rutas relativas y absolutas</li>
+          <li>Conocer los atajos básicos de VS Code y su terminal integrada</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://code.visualstudio.com/docs">VS Code — Docs</a></li>
+          <li><a href="https://git-scm.com/downloads">Git — Descarga</a></li>
+          <li><a href="https://nodejs.org/es">Node.js (LTS)</a> <em>ES</em></li>
+          <li><a href="https://dotnet.microsoft.com/download">.NET SDK</a></li>
+          <li><a href="https://www.microsoft.com/sql-server/sql-server-downloads">SQL Server Developer (gratis)</a></li>
+          <li><a href="https://learn.microsoft.com/es-es/ssms/">SSMS</a> <em>ES</em></li>
+        </ul></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=CxF3ykWP1H4">Visual Studio Code: tutorial para principiantes</a> <span class="meta">MoureDev · 10 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=kfEpjj2NZxU">¿Cómo se usa la terminal? CMD y PowerShell para principiantes</a> <span class="meta">LirloxArchives · 12 min</span></li>
+      </ul></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> pedile que te explique qué hace cada comando antes de correrlo. No le pidas que te configure todo: instalarlo vos es parte del aprendizaje.</p>
+    <div class="done-when"><b>Listo cuando:</b> en una terminal corrés <code>git --version</code>, <code>node -v</code> y <code>dotnet --version</code> sin errores y sabés abrir una carpeta en VS Code desde la consola.</div>
+    <div class="notes" data-note="f0"></div>
+    <div class="quiz"><h4>Autoevaluación F0</h4>
+      <ol>
+        <li><p>¿Qué diferencia hay entre una ruta absoluta y una relativa? Dá un ejemplo de cada una.</p>
+          <div class="ans">La absoluta arranca desde la raíz del disco (<code>C:\proyectos\api</code>); la relativa parte de la carpeta actual (<code>..\api</code> o <code>.\src</code>).</div></li>
+        <li><p>Si JavaScript corre en el navegador, ¿para qué instalamos Node.js?</p>
+          <div class="ans">Node permite correr JavaScript fuera del navegador: lo usan npm, el Angular CLI, Next.js y las herramientas de compilación.</div></li>
+        <li><p>¿Qué significa “LTS” y por qué conviene elegir esa versión?</p>
+          <div class="ans"><i>Long Term Support</i>: versión con soporte y parches de seguridad por más tiempo. Es la que usan las empresas porque es estable.</div></li>
+        <li><p><span class="tag">Opción múltiple</span> ¿Qué comando muestra la versión del SDK de .NET? &nbsp;a) <code>dotnet -v</code> &nbsp;b) <code>dotnet --version</code> &nbsp;c) <code>net version</code></p>
+          <div class="ans"><b>b)</b> <code>dotnet --version</code>.</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- F1 -->
+<article class="phase" id="f1" data-scope="f1" style="--c:var(--f1)">
+  <header class="phase-head">
+    <span class="num">F1</span>
+    <div class="phase-title"><h3>Fundamentos web: HTML, CSS, JavaScript y HTTP</h3><span class="when">Semanas 1–3</span></div>
+    <span class="ia-badge red">IA: solo tutor</span>
+    <span class="phase-pct" data-prog="f1"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos</h4>
+        <ul class="check">
+          <li>HTML semántico y formularios; CSS: box model, Flexbox y Grid</li>
+          <li>JS: variables, funciones, arrays (<code>map</code>, <code>filter</code>, <code>reduce</code>), objetos, destructuring</li>
+          <li>Manipular el DOM y manejar eventos</li>
+          <li>Asincronía: promesas, <code>async/await</code>, <code>fetch</code></li>
+          <li>HTTP: métodos, códigos de estado, headers, JSON, qué es una API REST, CORS</li>
+          <li>Usar las DevTools del navegador (Console y Network)</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://developer.mozilla.org/es/docs/Learn">MDN — Aprender desarrollo web</a> <em>ES</em></li>
+          <li><a href="https://es.javascript.info/">javascript.info</a> <em>ES</em> <strong>clave</strong></li>
+          <li><a href="https://developer.mozilla.org/es/docs/Web/HTTP">MDN — HTTP</a> <em>ES</em></li>
+          <li><a href="https://flexboxfroggy.com/#es">Flexbox Froggy</a> · <a href="https://cssgridgarden.com/#es">Grid Garden</a> (juegos)</li>
+          <li><a href="https://www.freecodecamp.org/espanol/">freeCodeCamp en español</a> <em>ES</em></li>
+        </ul></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=MJkdaVFHrto">Aprende HTML ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 1 h 34 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=wZniZEbPAzk">Aprende CSS ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 2 h 05 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=QoC4RxNIs5M">Aprende JavaScript ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 4 h</span></li>
+        <li><a href="https://www.youtube.com/watch?v=u2Ms34GE14U">¿Qué es una API? La mejor explicación en español</a> <span class="meta">EDteam · 12 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=l2MihYAj0Iw">Protocolo HTTP: GET, POST, PUT, PATCH y DELETE</a> <span class="meta">TodoCode · 14 min</span></li>
+      </ul></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> escribí vos todo el JavaScript. Cuando la consola tire un error, pegalo y pedí una <i>pista</i>, no el código corregido.</p>
+    <div class="done-when"><b>Listo cuando:</b> hiciste una página que consume una API pública con <code>fetch</code>, muestra una lista, permite filtrarla y maneja el estado “cargando” y el error. Sabés explicar qué pasa en la pestaña Network.</div>
+    <div class="notes" data-note="f1"></div>
+    <div class="quiz"><h4>Autoevaluación F1</h4>
+      <ol>
+        <li><p><span class="tag">Código</span> ¿Qué devuelve <code>[1, 2, 3, 4].filter(n =&gt; n % 2 === 0).map(n =&gt; n * 10)</code>?</p>
+          <div class="ans"><code>[20, 40]</code>: <code>filter</code> deja los pares (2 y 4) y <code>map</code> los multiplica por 10.</div></li>
+        <li><p>¿Qué código de estado esperás al crear un recurso con éxito? ¿Y si el usuario no inició sesión? ¿Y si el recurso no existe?</p>
+          <div class="ans"><code>201 Created</code>; <code>401 Unauthorized</code> si no inició sesión (<code>403</code> si inició pero no tiene permiso); <code>404 Not Found</code> si no existe.</div></li>
+        <li><p>¿Cuándo usarías Flexbox y cuándo Grid?</p>
+          <div class="ans">Flexbox para alinear en una dimensión (una fila o una columna: barras, botones); Grid para layouts en dos dimensiones (filas y columnas a la vez).</div></li>
+        <li><p>¿Qué obtenés si escribís <code>const r = fetch(url)</code> sin <code>await</code>?</p>
+          <div class="ans">Una <code>Promise</code> pendiente, no la respuesta. Hay que esperarla con <code>await</code> (o <code>.then</code>) y después leer el cuerpo con <code>await r.json()</code>.</div></li>
+        <li><p><span class="tag">V / F</span> “CORS es un error del frontend y se arregla cambiando el código de Angular.”</p>
+          <div class="ans"><b>Falso.</b> Lo aplica el navegador, pero se resuelve en el <b>servidor</b>, que tiene que habilitar el origen del frontend (en .NET, con la política de CORS).</div></li>
+        <li><p>¿Qué diferencia hay entre GET y POST? ¿Cuál lleva body normalmente?</p>
+          <div class="ans">GET pide datos y no debería modificar nada; POST envía datos para crear algo y lleva body (normalmente JSON).</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- F2 -->
+<article class="phase" id="f2" data-scope="f2" style="--c:var(--f2)">
+  <header class="phase-head">
+    <span class="num">F2</span>
+    <div class="phase-title"><h3>Git y GitHub (como se usa en un equipo)</h3><span class="when">Semanas 2–3, y para siempre</span></div>
+    <span class="ia-badge red">IA: solo tutor</span>
+    <span class="phase-pct" data-prog="f2"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos</h4>
+        <ul class="check">
+          <li><code>clone</code>, <code>status</code>, <code>add</code>, <code>commit</code>, <code>push</code>, <code>pull</code>, <code>log</code></li>
+          <li>Ramas: crear, cambiar, <code>merge</code>; resolver un conflicto a mano</li>
+          <li>Flujo de equipo: rama por tarea → Pull Request → revisión → merge</li>
+          <li>Mensajes de commit claros; <code>.gitignore</code> (¡nunca subir secretos!)</li>
+          <li>Leer y dejar comentarios en un PR; saber qué es GitHub Actions</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://learngitbranching.js.org/?locale=es_AR">Learn Git Branching</a> <em>ES</em> <strong>clave</strong></li>
+          <li><a href="https://git-scm.com/book/es/v2">Pro Git (libro gratis)</a> <em>ES</em></li>
+          <li><a href="https://skills.github.com/">GitHub Skills</a> (cursos prácticos)</li>
+          <li><a href="https://docs.github.com/es/get-started">GitHub Docs — Primeros pasos</a> <em>ES</em></li>
+          <li><a href="https://www.conventionalcommits.org/es/v1.0.0/">Conventional Commits</a> <em>ES</em></li>
+        </ul></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=VdGzPZ31ts8">Aprende Git ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 1 h 07 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=niPExbK8lSw">Git y GitHub desde cero para aportar a proyectos</a> <span class="meta">midulive · 1 h 40 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=pNtcTmCiXzw">GitHub Actions: automatizá tu código</a> <span class="meta">MoureDev · 52 min</span></li>
+      </ul></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> usalo para entender qué pasó cuando Git hace algo raro. <b>Nunca</b> corras un <code>reset --hard</code> o <code>push --force</code> que te sugiera sin entender qué borra.</p>
+    <div class="done-when"><b>Listo cuando:</b> generaste un conflicto entre dos ramas, lo resolviste y lo mergeaste vía Pull Request en GitHub.</div>
+    <div class="notes" data-note="f2"></div>
+    <div class="quiz"><h4>Autoevaluación F2</h4>
+      <ol>
+        <li><p>¿Qué diferencia hay entre <code>git commit</code> y <code>git push</code>?</p>
+          <div class="ans"><code>commit</code> guarda una foto de los cambios en tu repositorio <b>local</b>; <code>push</code> sube esos commits al remoto (GitHub).</div></li>
+        <li><p><span class="tag">Ordenar</span> Abrir PR · <code>git push</code> · crear rama · <code>git add</code> · <code>git commit</code></p>
+          <div class="ans">Crear rama → <code>git add</code> → <code>git commit</code> → <code>git push</code> → abrir PR.</div></li>
+        <li><p>¿Qué es un conflicto de merge y cuándo aparece?</p>
+          <div class="ans">Dos ramas modificaron las mismas líneas de un archivo y Git no puede decidir solo cuál queda. Aparece al hacer <code>merge</code>, <code>rebase</code> o <code>pull</code>.</div></li>
+        <li><p>Subiste por error un archivo con una contraseña al repo. ¿Qué tenés que hacer?</p>
+          <div class="ans">Avisar enseguida y <b>rotar (cambiar) la contraseña</b>: borrarla en un commit nuevo no alcanza, porque sigue en el historial.</div></li>
+        <li><p>¿Para qué sirve <code>.gitignore</code>? Nombrá dos cosas que deberían ir ahí en un proyecto .NET o Angular.</p>
+          <div class="ans">Le indica a Git qué archivos no versionar. Ej.: <code>node_modules/</code>, <code>bin/</code> y <code>obj/</code>, <code>.env</code>, archivos con secretos locales.</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- F3 -->
+<article class="phase" id="f3" data-scope="f3" style="--c:var(--f3)">
+  <header class="phase-head">
+    <span class="num">F3</span>
+    <div class="phase-title"><h3>TypeScript</h3><span class="when">Semana 4</span></div>
+    <span class="ia-badge red">IA: solo tutor</span>
+    <span class="phase-pct" data-prog="f3"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos</h4>
+        <ul class="check">
+          <li>Tipos básicos, <code>interface</code> vs <code>type</code>, uniones, opcionales</li>
+          <li>Tipar funciones y respuestas de una API</li>
+          <li>Genéricos a nivel “saber leerlos” (<code>Array&lt;T&gt;</code>, <code>Promise&lt;T&gt;</code>)</li>
+          <li>Clases, módulos (<code>import/export</code>) y entender <code>tsconfig.json</code> por arriba</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a> <strong>clave</strong></li>
+          <li><a href="https://www.typescriptlang.org/play">TS Playground</a> (probar sin instalar)</li>
+          <li><a href="https://learn.microsoft.com/es-es/training/paths/build-javascript-applications-typescript/">Microsoft Learn — TypeScript</a> <em>ES</em></li>
+        </ul></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=4W3UWjyyVkQ">TypeScript desde cero: primeros pasos en una hora</a> <span class="meta">MoureDev · 1 h 09 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=fUgxxhI_bvc">De novato a ninja: aprende TypeScript</a> <span class="meta">midulive · 1 h 43 min</span></li>
+      </ul></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> pedile que te tome examen: “dame 5 ejercicios de tipado, de menor a mayor dificultad, y corregime”.</p>
+    <div class="done-when"><b>Listo cuando:</b> migraste tu proyecto de la fase 1 a TypeScript sin usar <code>any</code>.</div>
+    <div class="notes" data-note="f3"></div>
+    <div class="quiz"><h4>Autoevaluación F3</h4>
+      <ol>
+        <li><p>¿Por qué conviene evitar <code>any</code>?</p>
+          <div class="ans">Porque apaga el chequeo de tipos: perdés autocompletado y los errores aparecen en ejecución en vez de al compilar.</div></li>
+        <li><p>¿Qué indica el <code>?</code> en <code>edad?: number</code>?</p>
+          <div class="ans">Que la propiedad es opcional: puede no estar (su tipo es <code>number | undefined</code>).</div></li>
+        <li><p><span class="tag">Código</span> Escribí una interface <code>Usuario</code> con <code>id</code> numérico, <code>nombre</code> texto y <code>email</code> opcional.</p>
+          <div class="ans"><code>interface Usuario { id: number; nombre: string; email?: string; }</code></div></li>
+        <li><p>Con <code>type Estado = 'abierto' | 'cerrado'</code>, ¿qué pasa si asignás <code>'pendiente'</code>?</p>
+          <div class="ans">Error de compilación: <code>'pendiente'</code> no es uno de los valores permitidos.</div></li>
+        <li><p><span class="tag">V / F</span> “El navegador ejecuta TypeScript directamente.”</p>
+          <div class="ans"><b>Falso.</b> TypeScript se compila (transpila) a JavaScript, que es lo que ejecuta el navegador.</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- F4 -->
+<article class="phase" id="f4" data-scope="f4" style="--c:var(--f4)">
+  <header class="phase-head">
+    <span class="num">F4</span>
+    <div class="phase-title"><h3>SQL y bases relacionales (SQL Server)</h3><span class="when">Semanas 4–6</span></div>
+    <span class="ia-badge amber">IA: compañero</span>
+    <span class="phase-pct" data-prog="f4"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos</h4>
+        <ul class="check">
+          <li>Tablas, tipos de datos, clave primaria y foránea; relaciones 1-N y N-N</li>
+          <li><code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></li>
+          <li><code>INNER</code>/<code>LEFT JOIN</code>, <code>GROUP BY</code> + <code>COUNT/SUM</code>, <code>HAVING</code></li>
+          <li>Nociones de normalización e índices</li>
+          <li>Transacciones; qué es una inyección SQL y por qué se usan parámetros</li>
+          <li>Leer un stored procedure y una vista</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://sqlbolt.com/">SQLBolt</a> (ejercicios interactivos) <strong>clave</strong></li>
+          <li><a href="https://learn.microsoft.com/es-es/training/paths/get-started-querying-with-transact-sql/">Microsoft Learn — Consultas con T-SQL</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/sql/t-sql/language-reference">Referencia de T-SQL</a> <em>ES</em></li>
+          <li><a href="https://www.w3schools.com/sql/">W3Schools SQL</a> (consulta rápida)</li>
+        </ul></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=uUdKAYl-F7g">Aprende SQL ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 1 h 57 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=OuJerKzV5T0">Curso completo de SQL y bases de datos desde cero</a> <span class="meta">MoureDev · 6 h 52 min · para profundizar</span></li>
+        <li><a href="https://www.youtube.com/watch?v=0BstRqp6Svg">Consultas SQL: INNER JOIN, con práctica</a> <span class="meta">TodoCode · 8 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=nw6tK0E5iyo">Consultas SQL: LEFT y RIGHT JOIN, con práctica</a> <span class="meta">TodoCode · 8 min</span></li>
+      </ul>
+      <p class="nota">Estos videos usan MySQL. El SQL básico es casi idéntico en SQL Server; cambian detalles como <code>TOP 10</code> en vez de <code>LIMIT 10</code>.</p></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> escribí las consultas vos; usalo para entender por qué una consulta devuelve algo distinto de lo que esperabas. <b>Nunca</b> le pegues datos reales de la empresa.</p>
+    <div class="done-when"><b>Listo cuando:</b> diseñaste una base chica (clientes, productos, pedidos, detalle) y escribís sin ayuda “total facturado por cliente en el último mes, ordenado de mayor a menor”.</div>
+    <div class="notes" data-note="f4"></div>
+    <div class="quiz"><h4>Autoevaluación F4</h4>
+      <ol>
+        <li><p>¿Qué diferencia hay entre <code>INNER JOIN</code> y <code>LEFT JOIN</code>?</p>
+          <div class="ans"><code>INNER JOIN</code> devuelve solo las filas con coincidencia en ambas tablas; <code>LEFT JOIN</code> devuelve todas las de la izquierda, con <code>NULL</code> donde no hay coincidencia.</div></li>
+        <li><p><span class="tag">Código</span> Con <code>Pedidos(Id, ClienteId, Fecha, Total)</code>: cantidad de pedidos por cliente, solo los que tienen más de 3.</p>
+          <div class="ans"><code>SELECT ClienteId, COUNT(*) AS Cantidad FROM Pedidos GROUP BY ClienteId HAVING COUNT(*) &gt; 3;</code></div></li>
+        <li><p>¿Qué diferencia hay entre <code>WHERE</code> y <code>HAVING</code>?</p>
+          <div class="ans"><code>WHERE</code> filtra filas <b>antes</b> de agrupar; <code>HAVING</code> filtra los grupos <b>después</b> del <code>GROUP BY</code> (por eso puede usar <code>COUNT</code>, <code>SUM</code>…).</div></li>
+        <li><p>¿Qué pasa si corrés <code>UPDATE Clientes SET Activo = 0</code> sin <code>WHERE</code>?</p>
+          <div class="ans">Modifica <b>todas</b> las filas de la tabla. Por eso: primero probá el <code>WHERE</code> con un <code>SELECT</code> y, si podés, trabajá dentro de una transacción.</div></li>
+        <li><p>¿Cómo modelás una relación N-N entre Alumnos y Cursos?</p>
+          <div class="ans">Con una tabla intermedia, ej. <code>Inscripciones(AlumnoId, CursoId)</code>, con claves foráneas a ambas tablas.</div></li>
+        <li><p>Un índice acelera las búsquedas. ¿Por qué no ponemos índices en todas las columnas?</p>
+          <div class="ans">Porque cada índice ocupa espacio y hay que actualizarlo en cada <code>INSERT</code>, <code>UPDATE</code> y <code>DELETE</code>: hace más lentas las escrituras.</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- F5 -->
+<article class="phase" id="f5" data-scope="f5" style="--c:var(--f5)">
+  <header class="phase-head">
+    <span class="num">F5</span>
+    <div class="phase-title"><h3>C# y .NET: API con ASP.NET Core + EF Core</h3><span class="when">Semanas 5–8</span></div>
+    <span class="ia-badge amber">IA: compañero</span>
+    <span class="phase-pct" data-prog="f5"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos</h4>
+        <ul class="check">
+          <li>C#: tipos, clases, propiedades, interfaces, <code>List&lt;T&gt;</code>, LINQ, <code>async/await</code>, excepciones</li>
+          <li>Crear una Web API: controllers (o Minimal APIs), rutas, verbos, códigos de respuesta</li>
+          <li><b>Inyección de dependencias</b> y configuración (<code>appsettings.json</code>)</li>
+          <li>EF Core: <code>DbContext</code>, entidades, migraciones, consultas con LINQ</li>
+          <li>DTOs y validación; probar endpoints con Swagger/OpenAPI o un archivo <code>.http</code></li>
+          <li>Nociones de capas (controller → servicio → datos) y SOLID conceptual</li>
+          <li>Un test unitario simple con xUnit</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://learn.microsoft.com/es-es/dotnet/csharp/tour-of-csharp/">Un recorrido por C#</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/dotnet/csharp/">Documentación de C#</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/aspnet/core/tutorials/first-web-api">Tutorial: Web API con controladores</a> <em>ES</em> <strong>clave</strong></li>
+          <li><a href="https://learn.microsoft.com/es-es/aspnet/core/fundamentals/dependency-injection">Inyección de dependencias</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/ef/core/get-started/overview/first-app">EF Core — Primeros pasos</a> <em>ES</em></li>
+          <li><a href="https://dotnet.microsoft.com/learn">.NET — Aprender</a></li>
+          <li><a href="https://learn.microsoft.com/es-es/dotnet/core/testing/unit-testing-csharp-with-xunit">Pruebas con xUnit</a> <em>ES</em></li>
+        </ul></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=L-f8u0hwi4Y">C# desde cero: primeros pasos en una hora</a> <span class="meta">MoureDev · 1 h 22 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=j8sxDnr7nPY">Curso de C# .NET gratis (intensivo)</a> <span class="meta">hdeleon.net · 1 h 17 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=lul-0z9dS6o">Crear una Web API en .NET 10 desde cero (controladores, SQL Server, DTOs)</a> <span class="meta">Código Estudiante · 52 min · el más actualizado</span></li>
+        <li><a href="https://www.youtube.com/watch?v=1FojQ_ZjqOI">Inyección de dependencias: scoped vs transient vs singleton</a> <span class="meta">NetMentor · 14 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=rIqVDyHwmDE">Introducción a Entity Framework Core</a> <span class="meta">Felipe Gavilán · 2 h 38 min</span></li>
+      </ul>
+      <p class="nota">El de EF Core usa la versión 7: DbContext, migraciones, relaciones y LINQ siguen igual en las versiones actuales.</p></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> intentá cada endpoint vos primero. Después pedile un code review de tu controller y que te explique la inyección de dependencias usando <b>tu</b> código como ejemplo.</p>
+    <div class="done-when"><b>Listo cuando:</b> tenés una API con un CRUD completo sobre tu base de la fase 4, usando EF Core, DI y DTOs, documentada en Swagger y con al menos un test.</div>
+    <div class="notes" data-note="f5"></div>
+    <div class="quiz"><h4>Autoevaluación F5</h4>
+      <ol>
+        <li><p>¿Qué es la inyección de dependencias y qué ganás usándola?</p>
+          <div class="ans">Las clases reciben lo que necesitan (por constructor) en vez de crearlo con <code>new</code>. Ganás código desacoplado, configuración en un solo lugar y facilidad para testear con dobles (mocks).</div></li>
+        <li><p><span class="tag">Opción múltiple</span> Un <code>DbContext</code> de EF Core se registra normalmente como: a) Singleton &nbsp;b) Scoped &nbsp;c) Transient</p>
+          <div class="ans"><b>b) Scoped</b>: una instancia por request HTTP (es lo que hace <code>AddDbContext</code>).</div></li>
+        <li><p>¿Por qué la API devuelve un DTO y no directamente la entidad de EF Core?</p>
+          <div class="ans">Para no exponer campos internos o sensibles, controlar qué se recibe y se devuelve, evitar referencias circulares y poder cambiar la base sin romper el contrato de la API.</div></li>
+        <li><p><span class="tag">Código</span> ¿Qué hace <code>clientes.Where(c =&gt; c.Activo).OrderBy(c =&gt; c.Nombre).ToList()</code>?</p>
+          <div class="ans">Filtra los clientes activos, los ordena por nombre y ejecuta la consulta devolviendo una <code>List</code>.</div></li>
+        <li><p>¿Qué código HTTP devolvés si piden un id que no existe? ¿Y si el body no pasa la validación?</p>
+          <div class="ans"><code>404 Not Found</code> si no existe; <code>400 Bad Request</code> si el body no es válido.</div></li>
+        <li><p>¿Qué es una migración en EF Core? ¿Con qué comando se crea y con cuál se aplica?</p>
+          <div class="ans">Un cambio versionado del esquema de la base generado a partir de tus entidades. Se crea con <code>dotnet ef migrations add Nombre</code> y se aplica con <code>dotnet ef database update</code>.</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- F6 -->
+<article class="phase" id="f6" data-scope="f6" style="--c:var(--f6)">
+  <header class="phase-head">
+    <span class="num">F6</span>
+    <div class="phase-title"><h3>Framework frontend: Angular (o Next.js)</h3><span class="when">Semanas 8–10</span></div>
+    <span class="ia-badge amber">IA: compañero</span>
+    <span class="phase-pct" data-prog="f6"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos — Angular</h4>
+        <ul class="check">
+          <li>Angular CLI; componentes standalone, templates y data binding</li>
+          <li>Control de flujo (<code>@if</code>, <code>@for</code>) y <b>signals</b></li>
+          <li>Servicios + inyección de dependencias (¡igual idea que en .NET!)</li>
+          <li>Routing, formularios reactivos con validación</li>
+          <li><code>HttpClient</code> para consumir tu API; nociones de RxJS</li>
+        </ul>
+        <h4>Si te toca Next.js</h4>
+        <ul class="check">
+          <li>React: componentes, props, <code>useState</code>, <code>useEffect</code></li>
+          <li>App Router: páginas, layouts, Server vs Client Components, rutas de API</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://angular.dev/tutorials">angular.dev — Tutoriales</a> <strong>clave</strong></li>
+          <li><a href="https://angular.dev/overview">angular.dev — Guías</a></li>
+          <li><a href="https://rxjs.dev/guide/overview">RxJS — Guía</a></li>
+          <li><a href="https://es.react.dev/learn">React — Aprende React</a> <em>ES</em></li>
+          <li><a href="https://nextjs.org/learn">Next.js Learn</a> (curso oficial)</li>
+          <li><a href="https://nextjs.org/docs">Next.js Docs</a></li>
+        </ul>
+        <div class="mini-callout">Preguntá cuál usa el equipo al que vas a entrar y priorizá ese. Con uno bien aprendido, el otro se entiende rápido.</div></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=f7unUpshmpA">Aprende Angular desde cero para principiantes</a> <span class="meta">midulive · 1 h 24 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=jqGjE6iqkvg">Señales en Angular vs forma tradicional</a> <span class="meta">Fernando Herrera · 31 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=7iobxzd_2wY">Curso React.js: aprende desde cero</a> <span class="meta">midulive · 2 h 24 min · base para Next.js</span></li>
+        <li><a href="https://www.youtube.com/watch?v=jMy4pVZMyLM">Tutorial Next.js paso a paso para principiantes</a> <span class="meta">midulive · 1 h 42 min</span></li>
+      </ul>
+      <p class="nota">Los videos usan Angular 17 y Next.js 14. Las ideas sirven igual; si una sintaxis difiere, seguí angular.dev o nextjs.org.</p></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> podés pedirle que genere un componente que <b>ya sabés hacer</b> y compararlo con el tuyo. ¿Qué hizo distinto? ¿Por qué? Esa comparación enseña mucho.</p>
+    <div class="done-when"><b>Listo cuando:</b> tu frontend lista, crea, edita y borra registros contra tu API .NET, con validación y manejo de errores (y resolviste el primer error de CORS sabiendo por qué pasaba).</div>
+    <div class="notes" data-note="f6"></div>
+    <div class="quiz"><h4>Autoevaluación F6</h4>
+      <ol>
+        <li><p>En Angular, ¿qué responsabilidad tiene un componente y cuál un servicio?</p>
+          <div class="ans">El componente maneja la vista y la interacción con el usuario; el servicio tiene la lógica reutilizable y el acceso a datos (llamadas HTTP), y se inyecta en los componentes.</div></li>
+        <li><p>¿Qué es un <i>signal</i> y qué problema resuelve?</p>
+          <div class="ans">Un valor reactivo: cuando cambia, Angular actualiza automáticamente lo que depende de él. Simplifica el manejo de estado y la detección de cambios.</div></li>
+        <li><p>Llamás a <code>this.http.get('/api/tickets')</code> y en Network no aparece ningún pedido. ¿Por qué?</p>
+          <div class="ans">Porque los Observables de <code>HttpClient</code> son “fríos”: el pedido se hace recién cuando alguien se suscribe (<code>subscribe()</code>, el pipe <code>async</code> o <code>toSignal</code>).</div></li>
+        <li><p>Desde <code>localhost:4200</code> llamás a tu API en <code>localhost:5001</code> y aparece un error de CORS. ¿Por qué pasa y dónde se arregla?</p>
+          <div class="ans">Son orígenes distintos (cambia el puerto), así que el navegador bloquea la respuesta. Se arregla en la <b>API</b>, permitiendo el origen <code>http://localhost:4200</code> en la política de CORS (o con un proxy de desarrollo).</div></li>
+        <li><p>¿Para qué sirven los formularios reactivos frente a manejar los inputs a mano?</p>
+          <div class="ans">Centralizan valores, validaciones y estado del formulario (válido, tocado, errores) en el código TypeScript, y son más fáciles de testear y de escalar.</div></li>
+        <li><p><span class="tag">Next.js</span> ¿Qué diferencia hay entre un Server Component y un Client Component? ¿Cuándo ponés <code>'use client'</code>?</p>
+          <div class="ans">El Server Component se renderiza en el servidor y no manda su JS al navegador; el Client Component corre en el navegador. Se usa <code>'use client'</code> cuando necesitás estado, efectos o eventos (<code>useState</code>, <code>onClick</code>…).</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- F7 -->
+<article class="phase" id="f7" data-scope="f7" style="--c:var(--f7)">
+  <header class="phase-head">
+    <span class="num">F7</span>
+    <div class="phase-title"><h3>Azure: fundamentos de la nube</h3><span class="when">Semanas 10–11</span></div>
+    <span class="ia-badge green">IA: herramienta</span>
+    <span class="phase-pct" data-prog="f7"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos</h4>
+        <ul class="check">
+          <li>Conceptos: IaaS/PaaS/SaaS, regiones, <b>suscripción → grupo de recursos → recurso</b>, costos</li>
+          <li>Moverte por el Portal de Azure y la Azure CLI (<code>az login</code>, <code>az group list</code>)</li>
+          <li><b>App Service</b> (APIs y webs) y <b>Static Web Apps</b> (frontends)</li>
+          <li><b>Azure SQL Database</b>: crear una base y conectarte</li>
+          <li><b>Key Vault</b> y <b>Managed Identity</b>: por qué los secretos no van en el código</li>
+          <li><b>Entra ID</b> (ex Azure AD): qué es; nociones de OAuth/OpenID Connect</li>
+          <li>Application Insights para ver logs y errores</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://learn.microsoft.com/es-es/credentials/certifications/azure-fundamentals/">AZ-900 — Azure Fundamentals</a> <em>ES</em> <strong>clave</strong></li>
+          <li><a href="https://azure.microsoft.com/es-es/free/">Cuenta gratuita de Azure</a></li>
+          <li><a href="https://learn.microsoft.com/es-es/azure/app-service/">App Service</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/azure/static-web-apps/">Static Web Apps</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/azure/azure-sql/">Azure SQL</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/azure/key-vault/">Key Vault</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/entra/fundamentals/">Microsoft Entra — Fundamentos</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/cli/azure/">Azure CLI</a> <em>ES</em></li>
+        </ul></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=y1Dcwq4XGvA">Curso completo de Microsoft Azure desde cero</a> <span class="meta">Joan Amengual · 2 h 12 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=rYW75_0RCzU">Fundamentos de Microsoft Azure: preparación AZ-900</a> <span class="meta">brujeriatech · 1 h 44 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=ZZwKyDSV2Co">Publicando una Web API en Azure con su base de datos</a> <span class="meta">Felipe Gavilán · 12 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=hRxKEhpEtEs">Introducción a Azure Key Vault desde ASP.NET Core</a> <span class="meta">Felipe Gavilán · 11 min</span></li>
+      </ul></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> antes de crear cada recurso, pedile que te explique qué es y cuánto cuesta. Los comandos de <code>az</code> que te proponga, entendelos antes de ejecutarlos: algunos crean cosas que se cobran.</p>
+    <div class="done-when"><b>Listo cuando:</b> tu API corre en App Service, conectada a Azure SQL, con la cadena de conexión fuera del código. Configuraste una alerta de presupuesto y borraste lo que no usás.</div>
+    <div class="notes" data-note="f7"></div>
+    <div class="quiz"><h4>Autoevaluación F7</h4>
+      <ol>
+        <li><p><span class="tag">Ordenar</span> De más general a más específico: recurso · suscripción · grupo de recursos.</p>
+          <div class="ans">Suscripción → grupo de recursos → recurso.</div></li>
+        <li><p><span class="tag">Opción múltiple</span> App Service es: a) IaaS &nbsp;b) PaaS &nbsp;c) SaaS</p>
+          <div class="ans"><b>b) PaaS</b>: Azure administra el servidor y el sistema operativo; vos subís la aplicación.</div></li>
+        <li><p>¿Dónde guardás la cadena de conexión de producción y cómo la lee la app sin escribir una contraseña?</p>
+          <div class="ans">En <b>Key Vault</b> (o en la configuración del App Service referenciando a Key Vault). La app accede con su <b>Managed Identity</b>, sin contraseñas en el código.</div></li>
+        <li><p>¿Qué pondrías en Static Web Apps y qué en App Service?</p>
+          <div class="ans">Static Web Apps para el frontend estático (Angular compilado); App Service para la API .NET (o una app Next.js con servidor).</div></li>
+        <li><p>Tu API en Azure devuelve 500. ¿Dónde mirás primero?</p>
+          <div class="ans">En los logs: <b>Application Insights</b> o el <i>Log stream</i> del App Service.</div></li>
+        <li><p>Terminaste de probar en tu cuenta personal. ¿Qué dos cosas hacés para no llevarte una sorpresa en la factura?</p>
+          <div class="ans">Configurar una alerta de presupuesto en Cost Management y eliminar el grupo de recursos (o detener/escalar a lo mínimo lo que no uses).</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- F8 -->
+<article class="phase" id="f8" data-scope="f8" style="--c:var(--f8)">
+  <header class="phase-head">
+    <span class="num">F8</span>
+    <div class="phase-title"><h3>IA aplicada con Microsoft Foundry</h3><span class="when">Semanas 11–12</span></div>
+    <span class="ia-badge green">IA: herramienta</span>
+    <span class="phase-pct" data-prog="f8"></span>
+    <span class="chev">▾</span>
+  </header>
+  <div class="phase-body">
+    <div class="cols">
+      <div><h4>Objetivos</h4>
+        <ul class="check">
+          <li>Conceptos: LLM, tokens, ventana de contexto, temperatura, alucinaciones, costo por token</li>
+          <li>Prompting: mensaje de sistema, ejemplos, pedir salida en JSON</li>
+          <li><b>Foundry</b>: proyecto, catálogo de modelos, desplegar un modelo, probarlo en el playground</li>
+          <li>Llamar al modelo desde C# (o TypeScript) con el SDK oficial</li>
+          <li><b>RAG</b>: responder con documentos propios (embeddings + Azure AI Search)</li>
+          <li>Qué es un <b>agente</b> y una <i>tool/function call</i>; nociones de MCP</li>
+          <li>IA responsable: filtros de contenido, datos sensibles, evaluar respuestas</li>
+        </ul></div>
+      <div><h4>Recursos</h4>
+        <ul class="links">
+          <li><a href="https://learn.microsoft.com/es-es/azure/ai-foundry/">Documentación de Microsoft Foundry</a> <em>ES</em> <strong>clave</strong></li>
+          <li><a href="https://ai.azure.com/">Portal de Foundry (ai.azure.com)</a></li>
+          <li><a href="https://learn.microsoft.com/es-es/azure/ai-foundry/openai/">Azure OpenAI en Foundry</a> <em>ES</em></li>
+          <li><a href="https://learn.microsoft.com/es-es/azure/search/">Azure AI Search</a> <em>ES</em></li>
+          <li><a href="https://github.com/microsoft/generative-ai-for-beginners">Generative AI for Beginners</a> (Microsoft)</li>
+          <li><a href="https://github.com/microsoft/ai-agents-for-beginners">AI Agents for Beginners</a> (Microsoft)</li>
+          <li><a href="https://learn.microsoft.com/es-es/credentials/">Certificaciones</a>: buscá la de fundamentos de IA vigente</li>
+        </ul>
+        <div class="mini-callout">Vas a ver <i>Azure AI Studio</i>, <i>Azure AI Foundry</i> y <i>Microsoft Foundry</i>: es la misma plataforma que cambió de nombre. <i>Azure AD</i> ahora es <i>Entra ID</i>.</div></div>
+    </div>
+    <div class="videos"><h4>Videos</h4>
+      <ul class="check">
+        <li><a href="https://www.youtube.com/watch?v=awGfhmsN7Lc">Cómo funcionan los LLMs</a> <span class="meta">Platzi · 14 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=Sz4qacFBHLk">¿Qué es un LLM? Enormes modelos del lenguaje</a> <span class="meta">Dot CSV · 15 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=8Wqgr7Ry3dk">Curso gratis de prompt engineering</a> <span class="meta">EDteam · 46 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=_B4jGz0JEGE">Qué es RAG y cómo crear uno</a> <span class="meta">Fazt · 36 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=nFgVhtOAzfo">Azure AI Foundry paso a paso</a> <span class="meta">Joan Amengual · 28 min</span></li>
+        <li><a href="https://www.youtube.com/watch?v=dklTcCMSLsU">Creá tus propios agentes de IA usando Azure AI Foundry</a> <span class="meta">Microsoft Reactor · 1 h 06 min</span></li>
+      </ul>
+      <p class="nota">La interfaz de Foundry cambia seguido: si una pantalla no coincide, buscá la misma opción en la documentación oficial.</p></div>
+    <p class="ia-tip"><b>Claude en esta fase:</b> acá la IA es también lo que estudiás. Probá el mismo prompt en Claude y en un modelo de Foundry, cambiá la temperatura y el mensaje de sistema, y anotá qué cambia.</p>
+    <div class="done-when"><b>Listo cuando:</b> tu API .NET tiene un endpoint <code>/api/asistente</code> que llama a un modelo desplegado en Foundry (con la key en Key Vault o usando Managed Identity) y podés explicar cuánto cuesta aproximadamente cada llamada.</div>
+    <div class="notes" data-note="f8"></div>
+    <div class="quiz"><h4>Autoevaluación F8</h4>
+      <ol>
+        <li><p>¿Qué es un token y por qué te importa como desarrollador?</p>
+          <div class="ans">Un pedacito de texto (aprox. ¾ de palabra en inglés). Los modelos cobran y tienen límites por tokens: afecta costo, velocidad y cuánto contexto podés mandar.</div></li>
+        <li><p>¿Qué cambia entre una temperatura baja (0–0,2) y una alta (0,8–1)? ¿Cuál usarías para clasificar tickets?</p>
+          <div class="ans">Baja = respuestas más predecibles y repetibles; alta = más variadas y creativas. Para clasificar, temperatura baja.</div></li>
+        <li><p>¿Qué es RAG y qué problema resuelve?</p>
+          <div class="ans"><i>Retrieval-Augmented Generation</i>: buscar los documentos relevantes y pasárselos al modelo en el prompt. Permite responder con datos propios y actualizados, y reduce inventos.</div></li>
+        <li><p>¿Por qué el frontend no debería llamar directo al modelo con la API key?</p>
+          <div class="ans">Porque cualquiera podría ver la key en el navegador y usarla a tu costo. La llamada va desde el backend, que además valida, controla permisos y registra el uso.</div></li>
+        <li><p>El modelo respondió un dato inventado con total seguridad. ¿Cómo se llama eso? Nombrá dos formas de mitigarlo.</p>
+          <div class="ans"><b>Alucinación.</b> Se mitiga con RAG (darle fuentes), pidiendo que cite o diga “no sé”, bajando la temperatura, validando la salida y evaluando las respuestas.</div></li>
+        <li><p>¿Qué es <i>function calling</i> (o <i>tool calling</i>) y qué tiene que ver con un agente?</p>
+          <div class="ans">El modelo, en vez de solo responder texto, indica qué función llamar y con qué parámetros; tu código la ejecuta y le devuelve el resultado. Un agente encadena esas llamadas para cumplir un objetivo.</div></li>
+      </ol></div>
+  </div>
+</article>
+
+<!-- ================= CHECKLIST ================= -->
+<section class="block" id="checklist" data-scope="checklist">
+  <h2>Checklist mínima antes de entrar</h2>
+  <p>Si no llegás a todo el roadmap, esto es lo <b>superbásico</b> que el líder va a querer ver. Tildalo solo si lo podés hacer o explicar sin mirar (y sin IA).</p>
+  <ul class="check big">
+    <li><b>Web / HTTP:</b> explicar qué pasa entre el navegador y el servidor; GET vs POST; qué significan 200, 201, 400, 401, 404 y 500; qué es JSON.</li>
+    <li><b>JavaScript / TS:</b> escribir funciones, transformar arrays, usar <code>async/await</code> con <code>fetch</code>, tipar un objeto con una interface.</li>
+    <li><b>Git:</b> crear rama, commitear, pushear, abrir un PR y resolver un conflicto simple.</li>
+    <li><b>SQL:</b> hacer un <code>SELECT</code> con <code>JOIN</code> y <code>GROUP BY</code>; explicar clave primaria vs foránea.</li>
+    <li><b>C# / .NET:</b> crear una Web API con un CRUD, entender la inyección de dependencias y leer una consulta LINQ.</li>
+    <li><b>Angular / Next:</b> armar un componente con un formulario que llame a una API y muestre el resultado.</li>
+    <li><b>Azure:</b> explicar suscripción / grupo de recursos / recurso; para qué sirven App Service, Azure SQL y Key Vault.</li>
+    <li><b>IA:</b> explicar LLM, token, prompt de sistema y RAG; haber hecho al menos una llamada a un modelo en Foundry.</li>
+    <li><b>IA en el día a día:</b> poder explicar cada línea de un cambio que hiciste con ayuda de Claude.</li>
+    <li><b>Proyecto:</b> un repo propio en GitHub con README claro, y contar qué decisiones tomaste y qué harías distinto.</li>
+  </ul>
+
+  <h3>Preguntas típicas de entrevista Jr</h3>
+  <p class="muted">Practicalas respondiendo en voz alta. Tildá las que ya podés contestar con seguridad.</p>
+  <ul class="check two-col">
+    <li>¿Qué es una API REST?</li>
+    <li>¿Diferencia entre <code>let</code>, <code>const</code> y <code>var</code>?</li>
+    <li>¿Qué es una promesa? ¿Y <code>async/await</code>?</li>
+    <li>¿Qué es CORS y por qué aparece?</li>
+    <li>¿Diferencia entre clase e interfaz en C#?</li>
+    <li>¿Qué es la inyección de dependencias?</li>
+    <li>¿Qué es un ORM? Ventajas y riesgos de EF Core</li>
+    <li>¿INNER JOIN vs LEFT JOIN?</li>
+    <li>¿Para qué sirve un índice? ¿Tiene costo?</li>
+    <li>¿Qué es una inyección SQL y cómo se previene?</li>
+    <li>¿Merge vs rebase? (conceptual alcanza)</li>
+    <li>¿Componente vs servicio en Angular?</li>
+    <li>¿Qué ventajas da TypeScript sobre JavaScript?</li>
+    <li>¿IaaS vs PaaS? ¿Dónde pondrías una API?</li>
+    <li>¿Dónde guardarías una contraseña de base en Azure?</li>
+    <li>¿Qué es RAG y por qué se usa?</li>
+    <li>¿Cómo usás la IA al programar y cómo verificás lo que genera?</li>
+    <li>Contame un bug que te costó resolver y cómo lo encontraste.</li>
+  </ul>
+  <div class="notes" data-note="checklist"></div>
+</section>
+
+<!-- ================= PROYECTO ================= -->
+<section class="block" id="proyecto" data-scope="proyecto">
+  <h2>Proyecto integrador</h2>
+  <p class="muted">Semanas 13–14. Un solo proyecto que toque todas las piezas vale más que diez tutoriales.</p>
+  <div class="project-hero">
+    <span>Propuesta</span>
+    <b>Gestor de tickets de soporte con asistente IA</b>
+  </div>
+  <div class="cols">
+    <div class="card"><h4>Funcionalidad mínima</h4>
+      <ul class="plain">
+        <li>Alta, listado, edición y cierre de tickets (título, descripción, prioridad, estado, fecha)</li>
+        <li>Filtros por estado y prioridad</li>
+        <li>“Sugerir respuesta”: la API manda el ticket a un modelo en Foundry y devuelve un borrador</li>
+        <li>“Clasificar”: el modelo propone la prioridad en formato JSON</li>
+      </ul></div>
+    <div class="card"><h4>Requisitos técnicos</h4>
+      <ul class="plain">
+        <li>Frontend en Angular (o Next.js) con TypeScript</li>
+        <li>API en ASP.NET Core + EF Core + migraciones</li>
+        <li>SQL Server local y luego Azure SQL</li>
+        <li>Secretos fuera del código; despliegue en Azure</li>
+        <li>Repo en GitHub con ramas + PRs, y una Action que compile</li>
+      </ul></div>
+  </div>
+  <h3>Hitos</h3>
+  <ul class="check big">
+    <li><b>1.</b> Modelo de datos y API CRUD funcionando en local <span class="meta">→ Swagger con los endpoints</span></li>
+    <li><b>2.</b> Frontend conectado a la API <span class="meta">→ capturas o GIF en el README</span></li>
+    <li><b>3.</b> Integración con Foundry (sugerir respuesta + clasificar) <span class="meta">→ endpoint <code>/api/asistente</code></span></li>
+    <li><b>4.</b> Despliegue en Azure (App Service + Static Web Apps + Azure SQL) <span class="meta">→ URL pública</span></li>
+    <li><b>5.</b> GitHub Action que compila y corre tests en cada PR <span class="meta">→ badge verde</span></li>
+    <li><b>6.</b> README: qué es, cómo correrlo, arquitectura, decisiones y próximos pasos</li>
+    <li><b>7.</b> Puedo explicar cada parte del código, incluso la que escribí con Claude <span class="meta">→ hacé la prueba con alguien</span></li>
+  </ul>
+  <div class="callout green"><b>Extras que suman</b> Login con Entra ID · RAG con preguntas frecuentes · tests del frontend · Docker · Application Insights · paginación.</div>
+  <div class="callout amber"><b>Ojo con los costos</b> Usá planes gratuitos o los más chicos, configurá una alerta de presupuesto y eliminá el grupo de recursos cuando termines de mostrarlo.</div>
+  <div class="notes" data-note="proyecto"></div>
+</section>
+
+<!-- ================= RECOMENDACIONES ================= -->
+<section class="block" id="recomendaciones">
+  <h2>Recomendaciones para el día a día</h2>
+  <div class="cols">
+    <div class="card"><h4>Cómo estudiar</h4>
+      <ul class="plain">
+        <li><b>Hacé, no solo mires.</b> Por cada hora de video, dos de código propio.</li>
+        <li><b>Escapá del “tutorial infinito”.</b> Al terminar uno, rehacelo cambiando algo sin mirarlo.</li>
+        <li><b>Leé los errores completos.</b> La mitad de las veces el mensaje dice exactamente qué pasa.</li>
+        <li><b>Aprendé a buscar:</b> error + tecnología + versión. Documentación oficial primero.</li>
+        <li><b>Llevá un diario de aprendizaje</b>: para eso están las notas de cada fase.</li>
+      </ul></div>
+    <div class="card"><h4>Cómo trabajar en equipo</h4>
+      <ul class="plain">
+        <li><b>Preguntá bien:</b> qué intentaste, qué esperabas, qué pasó y qué ya probaste. Probá 30–60 min solo antes de preguntar, pero no te quedes trabado un día.</li>
+        <li><b>PRs chicos y frecuentes.</b></li>
+        <li><b>El code review no es personal:</b> es la mejor clase gratis que vas a tener.</li>
+        <li><b>Leé código existente</b> antes de escribir y copiá las convenciones del equipo.</li>
+        <li><b>Avisá temprano</b> si una tarea te va a llevar más de lo estimado.</li>
+      </ul></div>
+  </div>
+  <h3>Buenas prácticas que se notan desde el día uno</h3>
+  <ul class="plain">
+    <li>Nombres claros para variables, funciones y ramas (<code>feature/alta-clientes</code>, <code>fix/fecha-vencimiento</code>).</li>
+    <li>Nunca subir contraseñas, keys ni cadenas de conexión. Si pasa, avisar de inmediato: hay que rotarlas.</li>
+    <li>Probar tu cambio antes de pedir revisión. “En mi máquina anda” no es una prueba completa.</li>
+    <li>Dejar el código un poco mejor de lo que lo encontraste, sin reescribir todo.</li>
+    <li>Inglés técnico: la mayoría de la documentación y los errores están en inglés. Practicá leyendo docs en inglés.</li>
+  </ul>
+  <h3>Para seguir después de entrar</h3>
+  <div class="resources">
+    <a href="https://refactoring.guru/es/design-patterns">Refactoring.Guru — Patrones de diseño <em>ES</em></a>
+    <a href="https://learn.microsoft.com/es-es/azure/architecture/">Azure Architecture Center <em>ES</em></a>
+    <a href="https://docs.docker.com/get-started/">Docker — Get started</a>
+    <a href="https://learn.microsoft.com/es-es/training/">Microsoft Learn — Training <em>ES</em></a>
+    <a href="https://learn.microsoft.com/es-es/credentials/certifications/azure-developer/">AZ-204 — objetivo para el primer año</a>
+    <a href="https://docs.github.com/es/actions">GitHub Actions <em>ES</em></a>
+  </div>
+</section>
+
+<!-- ================= GLOSARIO ================= -->
+<section class="block" id="glosario">
+  <h2>Glosario rápido</h2>
+  <input type="search" id="glossSearch" class="gloss-search" placeholder="Buscar un término… (ej.: CORS, RAG, DTO)">
+  <dl class="glossary">
+    <div><dt>API REST</dt><dd>Forma de exponer datos y operaciones por HTTP usando URLs (recursos) y verbos (GET, POST…).</dd></div>
+    <div><dt>Endpoint</dt><dd>Una URL concreta de la API, ej. <code>GET /api/tickets/5</code>.</dd></div>
+    <div><dt>JSON</dt><dd>Formato de texto para intercambiar datos entre frontend y backend.</dd></div>
+    <div><dt>CORS</dt><dd>Regla del navegador que bloquea pedidos a otro dominio salvo que el servidor lo permita.</dd></div>
+    <div><dt>SPA</dt><dd>Single Page Application: la app carga una vez y cambia de pantalla sin recargar (Angular).</dd></div>
+    <div><dt>SSR</dt><dd>Server-Side Rendering: el HTML se genera en el servidor (muy usado en Next.js).</dd></div>
+    <div><dt>Inyección de dependencias (DI)</dt><dd>El framework le “entrega” a una clase los objetos que necesita, en vez de que ella los cree.</dd></div>
+    <div><dt>ORM / EF Core</dt><dd>Herramienta que traduce entre objetos de C# y tablas SQL.</dd></div>
+    <div><dt>Migración</dt><dd>Cambio versionado del esquema de la base (crear tabla, agregar columna…).</dd></div>
+    <div><dt>DTO</dt><dd>Objeto simple para transportar datos por la API, separado de la entidad de la base.</dd></div>
+    <div><dt>CRUD</dt><dd>Create, Read, Update, Delete: las cuatro operaciones básicas.</dd></div>
+    <div><dt>Pull Request (PR)</dt><dd>Pedido para incorporar los cambios de una rama a otra, con revisión del equipo.</dd></div>
+    <div><dt>CI/CD</dt><dd>Integración y despliegue continuos: compilar, testear y publicar automáticamente.</dd></div>
+    <div><dt>PaaS</dt><dd>Plataforma como servicio: Azure administra el servidor y vos solo subís tu app (App Service).</dd></div>
+    <div><dt>Grupo de recursos</dt><dd>Carpeta lógica de Azure que agrupa los recursos de una solución.</dd></div>
+    <div><dt>Managed Identity</dt><dd>Identidad que Azure le da a tu app para acceder a otros servicios sin contraseñas.</dd></div>
+    <div><dt>Entra ID</dt><dd>Servicio de identidad de Microsoft (usuarios, login, permisos). Antes: Azure AD.</dd></div>
+    <div><dt>LLM</dt><dd>Modelo de lenguaje grande (Claude, GPT y otros) que genera texto a partir de un prompt.</dd></div>
+    <div><dt>Token</dt><dd>Pedacito de texto con el que trabaja un LLM; se cobra por cantidad de tokens.</dd></div>
+    <div><dt>Embedding</dt><dd>Vector numérico que representa el significado de un texto; sirve para buscar por similitud.</dd></div>
+    <div><dt>RAG</dt><dd>Retrieval-Augmented Generation: buscar documentos relevantes y dárselos al modelo para que responda con datos propios.</dd></div>
+    <div><dt>Agente</dt><dd>Programa que usa un LLM para decidir pasos y llamar herramientas hasta cumplir un objetivo.</dd></div>
+    <div><dt>MCP</dt><dd>Model Context Protocol: estándar para conectar modelos con herramientas y datos externos.</dd></div>
+    <div><dt>Vibecoding</dt><dd>Programar aceptando lo que genera la IA sin entenderlo, iterando a prueba y error hasta que “ande”.</dd></div>
+    <div><dt>CLAUDE.md</dt><dd>Archivo del repo con instrucciones del proyecto que Claude Code lee al trabajar.</dd></div>
+  </dl>
+  <div class="callout">
+    <b>Último consejo</b>
+    Nadie espera que un Jr sepa todo. Lo que más se valora es <b>curiosidad, constancia, saber pedir ayuda y aprender rápido de los comentarios</b>.
+    Si llegás con el proyecto integrador funcionando y podés explicarlo con tus palabras, vas a estar muy bien parado. ¡Éxitos!
+  </div>
+</section>
+
+<!-- Respuestas para la versión impresa: las arma app.js a partir de las autoevaluaciones -->
+<section class="block print-only" id="respuestas">
+  <h2>Respuestas de las autoevaluaciones</h2>
+  <p class="muted small">Mirá esto solo después de haber respondido por escrito. Si tu respuesta dice lo mismo con otras palabras, está bien.</p>
+  <div id="answersPrint"></div>
+</section>
+
+<footer class="site-foot">
+  Guía de ingreso Dev Jr · Versión diciembre 2026 · Los enlaces y videos se revisaron en esa fecha.
+</footer>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+</body>
+</html>
