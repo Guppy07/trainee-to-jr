@@ -18,8 +18,8 @@
 <body>
 
 <header class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir índice">☰</button>
-  <a class="brand" href="#inicio"><span class="brand-mark">&lt;/&gt;</span> Guía Dev Jr</a>
+  <a class="brand" href="#inicio"><span class="brand-mark">&lt;/&gt;</span> <span class="brand-text">Guía Dev Jr</span></a>
+  <nav class="crumb" id="crumb" aria-label="Ubicación"></nav>
   <div class="global-progress" title="Progreso total">
     <div class="bar"><div class="fill" id="globalFill"></div></div>
     <span id="globalPct">0%</span>
@@ -32,64 +32,51 @@
       <div class="menu-pop" id="morePop" hidden>
         <button id="exportBtn">Exportar mi progreso</button>
         <label class="as-btn">Importar progreso<input type="file" id="importInput" accept="application/json" hidden></label>
-        <button id="expandBtn">Expandir todas las fases</button>
         <button id="resetBtn" class="danger">Borrar mi progreso</button>
       </div>
     </div>
   </div>
 </header>
 
-<aside class="sidebar" id="sidebar">
-  <nav>
-    <p class="nav-title">Empezá acá</p>
-    <a href="#inicio">Bienvenida</a>
-    <a href="#mapa">El mapa del stack</a>
-    <a href="#ia">Programar con IA sin ser vibecoder <b class="prog" data-prog="ia"></b></a>
-    <p class="nav-title">Roadmap</p>
-    <a href="#f0" class="phase-link" style="--c:var(--f0)"><i>F0</i> Entorno <b class="prog" data-prog="f0"></b></a>
-    <a href="#f1" class="phase-link" style="--c:var(--f1)"><i>F1</i> Web y JavaScript <b class="prog" data-prog="f1"></b></a>
-    <a href="#f2" class="phase-link" style="--c:var(--f2)"><i>F2</i> Git y GitHub <b class="prog" data-prog="f2"></b></a>
-    <a href="#f3" class="phase-link" style="--c:var(--f3)"><i>F3</i> TypeScript <b class="prog" data-prog="f3"></b></a>
-    <a href="#f4" class="phase-link" style="--c:var(--f4)"><i>F4</i> SQL <b class="prog" data-prog="f4"></b></a>
-    <a href="#f5" class="phase-link" style="--c:var(--f5)"><i>F5</i> C# y .NET <b class="prog" data-prog="f5"></b></a>
-    <a href="#f6" class="phase-link" style="--c:var(--f6)"><i>F6</i> Angular / Next <b class="prog" data-prog="f6"></b></a>
-    <a href="#f7" class="phase-link" style="--c:var(--f7)"><i>F7</i> Azure <b class="prog" data-prog="f7"></b></a>
-    <a href="#f8" class="phase-link" style="--c:var(--f8)"><i>F8</i> IA con Foundry <b class="prog" data-prog="f8"></b></a>
-    <p class="nav-title">Para cerrar</p>
-    <a href="#checklist">Checklist mínima <b class="prog" data-prog="checklist"></b></a>
-    <a href="#proyecto">Proyecto integrador <b class="prog" data-prog="proyecto"></b></a>
-    <a href="#recomendaciones">Recomendaciones</a>
-    <a href="#glosario">Glosario</a>
-  </nav>
-  <p class="sidebar-foot">Tu progreso y tus notas se guardan solo en este navegador. Usá <b>⋯ → Exportar</b> para tener una copia.</p>
-</aside>
-
 <main id="main">
 
-<!-- ================= BIENVENIDA ================= -->
-<section class="hero" id="inicio">
-  <div class="hero-inner">
-    <p class="eyebrow">Guía de ingreso · Trainee → Dev Jr</p>
-    <h1>Roadmap Fullstack<br><span>en el ecosistema Azure</span></h1>
-    <p class="lead">Lo mínimo indispensable para llegar a la primera entrevista y al primer día sin perderte:
-      qué estudiar, en qué orden, dónde aprenderlo y cómo demostrar que lo sabés.</p>
-    <div class="stack-pills">
-      <span>HTML · CSS · JS</span><span>TypeScript</span><span>Angular</span><span>Next.js</span>
-      <span>C# / .NET</span><span>SQL Server</span><span>Git · GitHub</span><span>Azure</span><span>Microsoft Foundry</span><span>Claude</span>
-    </div>
+<!-- ================= TABLERO ================= -->
+<section class="hero" id="inicio" data-view="inicio">
+  <p class="eyebrow">Guía de ingreso · Trainee → Dev Jr</p>
+  <h1>Roadmap Fullstack en el ecosistema Azure</h1>
+  <p class="lead">Lo mínimo indispensable para llegar a la primera entrevista y al primer día sin perderte:
+    qué estudiar, en qué orden, dónde aprenderlo y cómo demostrar que lo sabés.</p>
+  <div class="hero-row">
+    <a class="btn primary" id="continueBtn" href="#f0">Empezar por F0 →</a>
     <div class="hero-stats">
-      <div><b>9</b><span>fases</span></div>
-      <div><b>12–14</b><span>semanas</span></div>
-      <div><b>36</b><span>videos</span></div>
-      <div><b id="heroPct">0%</b><span>tu progreso</span></div>
+      <span><b>9</b> fases</span><span><b>12–14</b> semanas</span><span><b>36</b> videos</span><span><b id="heroPct">0%</b> completado</span>
     </div>
   </div>
 </section>
 
-<section class="block">
+<section class="dash" id="tablero" data-view="inicio">
+  <div class="dash-head"><h2>Tu roadmap</h2><span class="muted small">Elegí una fase para abrirla</span></div>
+  <div class="phase-grid" id="phaseGrid"></div>
+
+  <div class="dash-head"><h2>Antes de empezar</h2></div>
+  <div class="link-cards">
+    <a class="link-card" href="#mapa"><b>El mapa del stack</b><span>Cómo encajan frontend, API, base, nube e IA</span></a>
+    <a class="link-card" href="#ia" data-card="ia"><b>Programar con IA sin ser vibecoder</b><span>Cuánta IA usar en cada etapa y cómo verificarla</span><i class="lc-pct"></i></a>
+  </div>
+
+  <div class="dash-head"><h2>Para cerrar</h2></div>
+  <div class="link-cards">
+    <a class="link-card" href="#checklist" data-card="checklist"><b>Checklist mínima</b><span>Lo superbásico antes de entrar + entrevista</span><i class="lc-pct"></i></a>
+    <a class="link-card" href="#proyecto" data-card="proyecto"><b>Proyecto integrador</b><span>Gestor de tickets con asistente IA</span><i class="lc-pct"></i></a>
+    <a class="link-card" href="#recomendaciones"><b>Recomendaciones</b><span>Cómo estudiar y trabajar en equipo</span></a>
+    <a class="link-card" href="#glosario"><b>Glosario</b><span>Los términos que vas a escuchar</span></a>
+  </div>
+</section>
+
+<section class="block" data-view="inicio">
   <h2>Cómo usar esta guía</h2>
   <div class="howto">
-    <div class="howto-card"><b>☑ Marcá lo que vas logrando</b><p>Cada objetivo, video y pregunta se puede tildar. El progreso se ve arriba y en el índice.</p></div>
+    <div class="howto-card"><b>☑ Marcá lo que vas logrando</b><p>Cada objetivo, video y pregunta se puede tildar. El progreso se ve arriba y en el tablero.</p></div>
     <div class="howto-card"><b>✎ Tomá notas</b><p>Cada fase tiene un espacio para tus notas: dudas, links, errores que resolviste.</p></div>
     <div class="howto-card"><b>? Autoevaluate</b><p>Escribí tu respuesta, después mirá la correcta y marcá si la sabías o si tenés que repasarla.</p></div>
     <div class="howto-card"><b>⤓ Guardá tu progreso</b><p>Se guarda en este navegador. Exportalo cada tanto para no perderlo si cambiás de compu.</p></div>
@@ -109,7 +96,7 @@
 </section>
 
 <!-- ================= ÍNDICE (solo impresión) ================= -->
-<section class="block print-only">
+<section class="block print-only" data-view="inicio">
   <h2>Índice</h2>
   <ol class="print-toc">
     <li><a href="#mapa">El mapa: cómo encaja todo</a></li>
@@ -124,7 +111,7 @@
 </section>
 
 <!-- ================= MAPA ================= -->
-<section class="block" id="mapa">
+<section class="block page" id="mapa" data-view="mapa">
   <h2>El mapa: cómo encaja todo</h2>
   <p>Antes de estudiar piezas sueltas, conviene ver el dibujo completo. Una aplicación típica de la empresa se ve así:</p>
 
@@ -168,7 +155,7 @@
 </section>
 
 <!-- ================= IA SIN VIBECODING ================= -->
-<section class="block" id="ia" data-scope="ia">
+<section class="block page" id="ia" data-view="ia" data-scope="ia">
   <h2>Programar con IA sin ser vibecoder</h2>
   <p>En la empresa vas a usar <b>Claude</b> (y probablemente GitHub Copilot) todos los días. Está perfecto: es una herramienta enorme.
      Pero hay una diferencia grande entre <b>un dev que usa IA</b> y <b>un vibecoder</b>.</p>
@@ -272,9 +259,9 @@
 </section>
 
 <!-- ================= ROADMAP ================= -->
-<section class="block" id="roadmap">
-  <h2>Roadmap por fases</h2>
-  <p>Cada fase tiene objetivos, recursos, videos, un consejo sobre cómo usar IA, notas y una autoevaluación. Tocá el encabezado para abrirla o cerrarla.</p>
+<section class="block" id="roadmap" data-view="inicio">
+  <h2>Cómo están armadas las fases</h2>
+  <p>Cada fase tiene cuatro pestañas: <b>Aprender</b> (objetivos, recursos y el video recomendado), <b>Videos</b>, <b>Practicar</b> (autoevaluación) y <b>Notas</b>. Abajo de cada fase tenés botones para ir a la anterior o a la siguiente.</p>
   <div class="callout red-soft">
     <b>Sobre los videos</b>
     Son de canales reconocidos de la comunidad en español (MoureDev, midudev, HolaMundo, EDteam, hdeleon.net, Fernando Herrera, Joan Amengual, entre otros).
@@ -284,7 +271,7 @@
 </section>
 
 <!-- F0 -->
-<article class="phase" id="f0" data-scope="f0" style="--c:var(--f0)">
+<article class="phase" id="f0" data-scope="f0" data-view="f0">
   <header class="phase-head">
     <span class="num">F0</span>
     <div class="phase-title"><h3>Preparar el entorno</h3><span class="when">Semana 1 · 2–3 días</span></div>
@@ -313,7 +300,7 @@
     </div>
     <div class="videos"><h4>Videos</h4>
       <ul class="check">
-        <li><a href="https://www.youtube.com/watch?v=CxF3ykWP1H4">Visual Studio Code: tutorial para principiantes</a> <span class="meta">MoureDev · 10 min</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=CxF3ykWP1H4">Visual Studio Code: tutorial para principiantes</a> <span class="meta">MoureDev · 10 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=kfEpjj2NZxU">¿Cómo se usa la terminal? CMD y PowerShell para principiantes</a> <span class="meta">LirloxArchives · 12 min</span></li>
       </ul></div>
     <p class="ia-tip"><b>Claude en esta fase:</b> pedile que te explique qué hace cada comando antes de correrlo. No le pidas que te configure todo: instalarlo vos es parte del aprendizaje.</p>
@@ -334,7 +321,7 @@
 </article>
 
 <!-- F1 -->
-<article class="phase" id="f1" data-scope="f1" style="--c:var(--f1)">
+<article class="phase" id="f1" data-scope="f1" data-view="f1">
   <header class="phase-head">
     <span class="num">F1</span>
     <div class="phase-title"><h3>Fundamentos web: HTML, CSS, JavaScript y HTTP</h3><span class="when">Semanas 1–3</span></div>
@@ -366,7 +353,7 @@
       <ul class="check">
         <li><a href="https://www.youtube.com/watch?v=MJkdaVFHrto">Aprende HTML ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 1 h 34 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=wZniZEbPAzk">Aprende CSS ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 2 h 05 min</span></li>
-        <li><a href="https://www.youtube.com/watch?v=QoC4RxNIs5M">Aprende JavaScript ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 4 h</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=QoC4RxNIs5M">Aprende JavaScript ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 4 h</span></li>
         <li><a href="https://www.youtube.com/watch?v=u2Ms34GE14U">¿Qué es una API? La mejor explicación en español</a> <span class="meta">EDteam · 12 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=l2MihYAj0Iw">Protocolo HTTP: GET, POST, PUT, PATCH y DELETE</a> <span class="meta">TodoCode · 14 min</span></li>
       </ul></div>
@@ -392,7 +379,7 @@
 </article>
 
 <!-- F2 -->
-<article class="phase" id="f2" data-scope="f2" style="--c:var(--f2)">
+<article class="phase" id="f2" data-scope="f2" data-view="f2">
   <header class="phase-head">
     <span class="num">F2</span>
     <div class="phase-title"><h3>Git y GitHub (como se usa en un equipo)</h3><span class="when">Semanas 2–3, y para siempre</span></div>
@@ -421,7 +408,7 @@
     </div>
     <div class="videos"><h4>Videos</h4>
       <ul class="check">
-        <li><a href="https://www.youtube.com/watch?v=VdGzPZ31ts8">Aprende Git ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 1 h 07 min</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=VdGzPZ31ts8">Aprende Git ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 1 h 07 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=niPExbK8lSw">Git y GitHub desde cero para aportar a proyectos</a> <span class="meta">midulive · 1 h 40 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=pNtcTmCiXzw">GitHub Actions: automatizá tu código</a> <span class="meta">MoureDev · 52 min</span></li>
       </ul></div>
@@ -445,7 +432,7 @@
 </article>
 
 <!-- F3 -->
-<article class="phase" id="f3" data-scope="f3" style="--c:var(--f3)">
+<article class="phase" id="f3" data-scope="f3" data-view="f3">
   <header class="phase-head">
     <span class="num">F3</span>
     <div class="phase-title"><h3>TypeScript</h3><span class="when">Semana 4</span></div>
@@ -471,7 +458,7 @@
     </div>
     <div class="videos"><h4>Videos</h4>
       <ul class="check">
-        <li><a href="https://www.youtube.com/watch?v=4W3UWjyyVkQ">TypeScript desde cero: primeros pasos en una hora</a> <span class="meta">MoureDev · 1 h 09 min</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=4W3UWjyyVkQ">TypeScript desde cero: primeros pasos en una hora</a> <span class="meta">MoureDev · 1 h 09 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=fUgxxhI_bvc">De novato a ninja: aprende TypeScript</a> <span class="meta">midulive · 1 h 43 min</span></li>
       </ul></div>
     <p class="ia-tip"><b>Claude en esta fase:</b> pedile que te tome examen: “dame 5 ejercicios de tipado, de menor a mayor dificultad, y corregime”.</p>
@@ -494,7 +481,7 @@
 </article>
 
 <!-- F4 -->
-<article class="phase" id="f4" data-scope="f4" style="--c:var(--f4)">
+<article class="phase" id="f4" data-scope="f4" data-view="f4">
   <header class="phase-head">
     <span class="num">F4</span>
     <div class="phase-title"><h3>SQL y bases relacionales (SQL Server)</h3><span class="when">Semanas 4–6</span></div>
@@ -523,7 +510,7 @@
     </div>
     <div class="videos"><h4>Videos</h4>
       <ul class="check">
-        <li><a href="https://www.youtube.com/watch?v=uUdKAYl-F7g">Aprende SQL ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 1 h 57 min</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=uUdKAYl-F7g">Aprende SQL ahora: curso completo desde cero</a> <span class="meta">HolaMundo · 1 h 57 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=OuJerKzV5T0">Curso completo de SQL y bases de datos desde cero</a> <span class="meta">MoureDev · 6 h 52 min · para profundizar</span></li>
         <li><a href="https://www.youtube.com/watch?v=0BstRqp6Svg">Consultas SQL: INNER JOIN, con práctica</a> <span class="meta">TodoCode · 8 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=nw6tK0E5iyo">Consultas SQL: LEFT y RIGHT JOIN, con práctica</a> <span class="meta">TodoCode · 8 min</span></li>
@@ -551,7 +538,7 @@
 </article>
 
 <!-- F5 -->
-<article class="phase" id="f5" data-scope="f5" style="--c:var(--f5)">
+<article class="phase" id="f5" data-scope="f5" data-view="f5">
   <header class="phase-head">
     <span class="num">F5</span>
     <div class="phase-title"><h3>C# y .NET: API con ASP.NET Core + EF Core</h3><span class="when">Semanas 5–8</span></div>
@@ -586,7 +573,7 @@
       <ul class="check">
         <li><a href="https://www.youtube.com/watch?v=L-f8u0hwi4Y">C# desde cero: primeros pasos en una hora</a> <span class="meta">MoureDev · 1 h 22 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=j8sxDnr7nPY">Curso de C# .NET gratis (intensivo)</a> <span class="meta">hdeleon.net · 1 h 17 min</span></li>
-        <li><a href="https://www.youtube.com/watch?v=lul-0z9dS6o">Crear una Web API en .NET 10 desde cero (controladores, SQL Server, DTOs)</a> <span class="meta">Código Estudiante · 52 min · el más actualizado</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=lul-0z9dS6o">Crear una Web API en .NET 10 desde cero (controladores, SQL Server, DTOs)</a> <span class="meta">Código Estudiante · 52 min · el más actualizado</span></li>
         <li><a href="https://www.youtube.com/watch?v=1FojQ_ZjqOI">Inyección de dependencias: scoped vs transient vs singleton</a> <span class="meta">NetMentor · 14 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=rIqVDyHwmDE">Introducción a Entity Framework Core</a> <span class="meta">Felipe Gavilán · 2 h 38 min</span></li>
       </ul>
@@ -613,7 +600,7 @@
 </article>
 
 <!-- F6 -->
-<article class="phase" id="f6" data-scope="f6" style="--c:var(--f6)">
+<article class="phase" id="f6" data-scope="f6" data-view="f6">
   <header class="phase-head">
     <span class="num">F6</span>
     <div class="phase-title"><h3>Framework frontend: Angular (o Next.js)</h3><span class="when">Semanas 8–10</span></div>
@@ -649,7 +636,7 @@
     </div>
     <div class="videos"><h4>Videos</h4>
       <ul class="check">
-        <li><a href="https://www.youtube.com/watch?v=f7unUpshmpA">Aprende Angular desde cero para principiantes</a> <span class="meta">midulive · 1 h 24 min</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=f7unUpshmpA">Aprende Angular desde cero para principiantes</a> <span class="meta">midulive · 1 h 24 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=jqGjE6iqkvg">Señales en Angular vs forma tradicional</a> <span class="meta">Fernando Herrera · 31 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=7iobxzd_2wY">Curso React.js: aprende desde cero</a> <span class="meta">midulive · 2 h 24 min · base para Next.js</span></li>
         <li><a href="https://www.youtube.com/watch?v=jMy4pVZMyLM">Tutorial Next.js paso a paso para principiantes</a> <span class="meta">midulive · 1 h 42 min</span></li>
@@ -677,7 +664,7 @@
 </article>
 
 <!-- F7 -->
-<article class="phase" id="f7" data-scope="f7" style="--c:var(--f7)">
+<article class="phase" id="f7" data-scope="f7" data-view="f7">
   <header class="phase-head">
     <span class="num">F7</span>
     <div class="phase-title"><h3>Azure: fundamentos de la nube</h3><span class="when">Semanas 10–11</span></div>
@@ -711,7 +698,7 @@
     </div>
     <div class="videos"><h4>Videos</h4>
       <ul class="check">
-        <li><a href="https://www.youtube.com/watch?v=y1Dcwq4XGvA">Curso completo de Microsoft Azure desde cero</a> <span class="meta">Joan Amengual · 2 h 12 min</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=y1Dcwq4XGvA">Curso completo de Microsoft Azure desde cero</a> <span class="meta">Joan Amengual · 2 h 12 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=rYW75_0RCzU">Fundamentos de Microsoft Azure: preparación AZ-900</a> <span class="meta">brujeriatech · 1 h 44 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=ZZwKyDSV2Co">Publicando una Web API en Azure con su base de datos</a> <span class="meta">Felipe Gavilán · 12 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=hRxKEhpEtEs">Introducción a Azure Key Vault desde ASP.NET Core</a> <span class="meta">Felipe Gavilán · 11 min</span></li>
@@ -738,7 +725,7 @@
 </article>
 
 <!-- F8 -->
-<article class="phase" id="f8" data-scope="f8" style="--c:var(--f8)">
+<article class="phase" id="f8" data-scope="f8" data-view="f8">
   <header class="phase-head">
     <span class="num">F8</span>
     <div class="phase-title"><h3>IA aplicada con Microsoft Foundry</h3><span class="when">Semanas 11–12</span></div>
@@ -776,7 +763,7 @@
         <li><a href="https://www.youtube.com/watch?v=Sz4qacFBHLk">¿Qué es un LLM? Enormes modelos del lenguaje</a> <span class="meta">Dot CSV · 15 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=8Wqgr7Ry3dk">Curso gratis de prompt engineering</a> <span class="meta">EDteam · 46 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=_B4jGz0JEGE">Qué es RAG y cómo crear uno</a> <span class="meta">Fazt · 36 min</span></li>
-        <li><a href="https://www.youtube.com/watch?v=nFgVhtOAzfo">Azure AI Foundry paso a paso</a> <span class="meta">Joan Amengual · 28 min</span></li>
+        <li class="top"><a href="https://www.youtube.com/watch?v=nFgVhtOAzfo">Azure AI Foundry paso a paso</a> <span class="meta">Joan Amengual · 28 min</span></li>
         <li><a href="https://www.youtube.com/watch?v=dklTcCMSLsU">Creá tus propios agentes de IA usando Azure AI Foundry</a> <span class="meta">Microsoft Reactor · 1 h 06 min</span></li>
       </ul>
       <p class="nota">La interfaz de Foundry cambia seguido: si una pantalla no coincide, buscá la misma opción en la documentación oficial.</p></div>
@@ -802,7 +789,7 @@
 </article>
 
 <!-- ================= CHECKLIST ================= -->
-<section class="block" id="checklist" data-scope="checklist">
+<section class="block page" id="checklist" data-view="checklist" data-scope="checklist">
   <h2>Checklist mínima antes de entrar</h2>
   <p>Si no llegás a todo el roadmap, esto es lo <b>superbásico</b> que el líder va a querer ver. Tildalo solo si lo podés hacer o explicar sin mirar (y sin IA).</p>
   <ul class="check big">
@@ -844,7 +831,7 @@
 </section>
 
 <!-- ================= PROYECTO ================= -->
-<section class="block" id="proyecto" data-scope="proyecto">
+<section class="block page" id="proyecto" data-view="proyecto" data-scope="proyecto">
   <h2>Proyecto integrador</h2>
   <p class="muted">Semanas 13–14. Un solo proyecto que toque todas las piezas vale más que diez tutoriales.</p>
   <div class="project-hero">
@@ -884,7 +871,7 @@
 </section>
 
 <!-- ================= RECOMENDACIONES ================= -->
-<section class="block" id="recomendaciones">
+<section class="block page" id="recomendaciones" data-view="recomendaciones">
   <h2>Recomendaciones para el día a día</h2>
   <div class="cols">
     <div class="card"><h4>Cómo estudiar</h4>
@@ -924,7 +911,7 @@
 </section>
 
 <!-- ================= GLOSARIO ================= -->
-<section class="block" id="glosario">
+<section class="block page" id="glosario" data-view="glosario">
   <h2>Glosario rápido</h2>
   <input type="search" id="glossSearch" class="gloss-search" placeholder="Buscar un término… (ej.: CORS, RAG, DTO)">
   <dl class="glossary">
@@ -962,7 +949,7 @@
 </section>
 
 <!-- Respuestas para la versión impresa: las arma app.js a partir de las autoevaluaciones -->
-<section class="block print-only" id="respuestas">
+<section class="block print-only" id="respuestas" data-view="respuestas">
   <h2>Respuestas de las autoevaluaciones</h2>
   <p class="muted small">Mirá esto solo después de haber respondido por escrito. Si tu respuesta dice lo mismo con otras palabras, está bien.</p>
   <div id="answersPrint"></div>
